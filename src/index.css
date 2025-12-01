@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------------------------------- */
+/*          🔥 MANUAL VIEW MODES (IMPORTANT)          */
+/* -------------------------------------------------- */
+
+.view-mobile {
+  transform: scale(0.65);
+  transform-origin: top center;
+  width: 100%;
+}
+
+.view-desktop {
+  transform: scale(1);
+  transform-origin: top center;
+}
+
+/* -------------------------------------------------- */
+/* ------------------- GLOBAL RESPONSIVE SCALING ------------------- */
+/* 📱 موبايل */
+html {
+  font-size: 14px;
+}
+
+/* 📱 تابلت */
+@media (min-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+/* 💻 لابتوب */
+@media (min-width: 1024px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* 🖥 ديسكتوب كبير */
+@media (min-width: 1280px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+/* ---------------- GLOBAL CLASSES (Reusable Everywhere) ---------------- */
+@layer components {
+
+  /* Typography Presets */
+  .h1 {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold;
+  }
+
+  .h2 {
+    @apply text-2xl sm:text-3xl lg:text-4xl font-semibold;
+  }
+
+  .h3 {
+    @apply text-xl sm:text-2xl lg:text-3xl;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-reaper-gold hover:bg-reaper-gold/90 text-reaper-black font-semibold 
+           px-4 py-2 text-sm sm:px-5 sm:py-3 sm:text-base 
+           lg:px-6 lg:py-3 lg:text-lg 
+           rounded-none transition-all duration-300 transform hover:scale-105;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-reaper-bone hover:bg-reaper-bone hover:text-reaper-black 
+           text-reaper-bone font-semibold 
+           px-4 py-2 text-sm sm:px-5 sm:py-3 sm:text-base 
+           lg:px-6 lg:py-3 lg:text-lg 
+           rounded-none transition-all duration-300;
+  }
+
+  .btn-danger {
+    @apply bg-reaper-crimson hover:bg-reaper-crimson/90 text-reaper-bone font-semibold 
+           px-3 py-2 text-sm sm:px-4 sm:py-2 sm:text-base 
+           lg:px-5 lg:py-2 lg:text-lg 
+           rounded-none transition-all duration-300;
+  }
+}
+
+/* ---------------- BASE ---------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-reaper-black text-reaper-bone font-sans;
+    background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23111111" fill-opacity="0.4"%3E%3Ccircle cx="7" cy="7" r="1"/%3E%3Ccircle cx="53" cy="7" r="1"/%3E%3Ccircle cx="30" cy="30" r="1"/%3E%3Ccircle cx="7" cy="53" r="1"/%3E%3Ccircle cx="53" cy="53" r="1"/%3E%3Ccircle cx="30" cy="30" r="1"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+  }
+}
+
+/* ---------------- COMPONENTS ---------------- */
+@layer components {
+
+  /* Inputs */
+  .input {
+    @apply w-full bg-[#0d0d0d] border border-reaper-bone/20 text-reaper-bone px-4 py-3 rounded-none 
+           focus:outline-none focus:border-reaper-gold transition-all duration-200;
+  }
+
+  textarea.input {
+    @apply resize-none;
+  }
+
+  /* Card styling */
+  .card {
+    @apply bg-reaper-charcoal border border-reaper-bone/10 rounded-none overflow-hidden;
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-gradient-to-r from-reaper-gold to-reaper-crimson bg-clip-text text-transparent;
+  }
+}
+
+/* ---------------- CUSTOM SCROLLBAR ---------------- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8860B;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9B111E;
+}
+
+/* ---------------- Animations ---------------- */
+.loading-spinner {
+  border: 2px solid #111111;
+  border-top: 2px solid #B8860B;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Hover Lift */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(184, 134, 11, 0.2);
+}
+
+/* Image zoom */
+.image-zoom img {
+  transition: transform 0.5s ease;
+}
+
+.image-zoom:hover img {
+  transform: scale(1.1);
+}
